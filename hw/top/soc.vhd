@@ -12,7 +12,9 @@
 --   0x2000_0014  RAND   (baca)  angka acak 16 bit (LFSR berjalan bebas)
 --   0x2000_0018  KEYEVT (baca)  event keyboard terakhir (lihat key_state.vhd)
 --   0x2000_0100 - 0x2000_011C  KEYS (baca) 256 bit status tombol, 8 word
---   [PENGEMBANGAN] periferal baru: gunakan alamat 0x2000_0020 ke atas
+--   0x2000_0020  CYCLE  (baca/tulis) penghitung siklus clock 32 bit (25 MHz);
+--                       tulis apa saja = nolkan hitungan  [TUGAS HARDWARE: timer]
+--   [PENGEMBANGAN] periferal baru berikutnya: gunakan alamat 0x2000_0024 ke atas
 --
 -- Semua pembacaan bus berlatensi 1 siklus (seperti BRAM).
 -- =============================================================================
@@ -67,6 +69,8 @@ architecture rtl of soc is
   signal kvalid : std_logic;
   signal keys : std_logic_vector(255 downto 0);
   signal kevt : std_logic_vector(31 downto 0);
+  signal cycle_cnt : std_logic_vector(31 downto 0);   -- timer siklus
+  signal cycle_clr : std_logic;                       -- tulis ke 0x2000_0020
 begin
 
   -- ---------------------------------------------------------------------------
@@ -85,6 +89,10 @@ begin
   sel_main <= '1' when d_addr(31 downto 28) = x"0" else '0';
   sel_fb   <= '1' when d_addr(31 downto 28) = x"1" else '0';
   sel_io   <= '1' when d_addr(31 downto 28) = x"2" else '0';
+
+  -- tulis (byte mana pun) ke 0x2000_0020 -> nolkan timer siklus
+  cycle_clr <= '1' when sel_io = '1' and d_we /= "0000" and
+                        d_addr(11 downto 2) = "0000001000" else '0';
 
   main_we <= d_we when sel_main = '1' else "0000";
   fb_we   <= d_we when sel_fb   = '1' else "0000";
@@ -141,6 +149,7 @@ begin
           when "000100" => io_dout <= std_logic_vector(frame_cnt);    -- 0x010
           when "000101" => io_dout(15 downto 0) <= lfsr;              -- 0x014
           when "000110" => io_dout <= kevt;                           -- 0x018
+          when "001000" => io_dout <= cycle_cnt;                      -- 0x020  timer
           when others   => null;
         end case;
       end if;
@@ -183,6 +192,10 @@ begin
               vga_r => vga_r, vga_g => vga_g, vga_b => vga_b,
               vga_hs => vga_hs, vga_vs => vga_vs, vga_de => vga_de,
               frame_tick => frame_tick);
+
+  u_cycle : entity work.cycle_timer
+    generic map (W => 32)
+    port map (clk => clk, rst => rst, clr => cycle_clr, count => cycle_cnt);
 
   u_ps2 : entity work.ps2_rx
     port map (clk => clk, rst => rst, ps2_clk => ps2_clk, ps2_data => ps2_data,

@@ -37,6 +37,10 @@ void     wait_vsync(void);        /* tunggu frame berikutnya (60 FPS) + baca tom
 uint32_t frame_count(void);       /* jumlah frame sejak reset                    */
 uint16_t rand16(void);            /* angka acak 0..65535                         */
 
+/* ---- Timer siklus (tugas hardware) ----------------------------------------- */
+uint32_t cycle_count(void);       /* penghitung siklus 32 bit; 25 MHz di board    */
+void     cycle_reset(void);       /* nolkan penghitung (di laptop: perkiraan waktu) */
+
 /* ---- Gambar --------------------------------------------------------------- */
 void    fb_clear(uint8_t c);                                   /* seluruh layar   */
 void    fb_pixel(int x, int y, uint8_t c);                     /* satu piksel     */
