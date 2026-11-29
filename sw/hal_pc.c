@@ -157,6 +157,15 @@ void wait_vsync(void)
     if (max_frames && frames >= max_frames) quit();
 }
 
+/* Timer siklus di laptop: waktu nyata dikonversi ke "siklus" 25 MHz (perkiraan). */
+static Uint64 cyc_base;
+uint32_t cycle_count(void)
+{
+    Uint64 t = SDL_GetPerformanceCounter() - cyc_base;
+    return (uint32_t)(t * 25000000ull / SDL_GetPerformanceFrequency());
+}
+void cycle_reset(void) { cyc_base = SDL_GetPerformanceCounter(); }
+
 uint32_t frame_count(void) { return frames; }
 uint16_t rand16(void)      { return (uint16_t)(rand() & 0xFFFF); }
 uint32_t key_last_event(void) { return last_evt; }

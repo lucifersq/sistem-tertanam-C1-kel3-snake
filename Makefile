@@ -6,7 +6,7 @@
 #   make sim [APP=demo]        simulasi SoC dengan GHDL -> build/frame.png
 #   make clean
 #
-# APP   : demo | selftest | game        (folder di sw/)
+# APP   : demo | selftest | game | timer_test | game_profile   (folder di sw/)
 # MARCH : rv32i (bawaan) | rv32im (setelah ekstensi M ditambahkan ke inti)
 # CROSS : awalan cross-compiler, bawaan riscv-none-elf- (xPack)
 #         contoh Ubuntu: make rv CROSS=riscv64-unknown-elf-
@@ -81,6 +81,7 @@ $(PROG_VHD): $(RV_ELF)
 HW_SRC := hw/core/rv_pkg.vhd $(PROG_VHD) hw/core/alu.vhd hw/core/regfile.vhd \
           hw/core/rv32i_core.vhd hw/mem/main_mem.vhd hw/mem/fb_mem.vhd \
           hw/periph/vga_fb.vhd hw/periph/ps2_rx.vhd hw/periph/key_state.vhd \
+          hw/periph/cycle_timer.vhd \
           hw/top/soc.vhd hw/sim/tb_soc.vhd
 FRAMES ?= 3
 
@@ -90,6 +91,13 @@ sim: $(PROG_VHD) | $(BUILD)
 	cd $(BUILD) && $(GHDL) -e --std=93c tb_soc
 	cd $(BUILD) && $(GHDL) -r --std=93c tb_soc --ieee-asserts=disable -gCAPTURE_FRAME=$(FRAMES)
 	$(PYTHON) tools/ppm2png.py $(BUILD)/frame.ppm $(BUILD)/frame.png 4
+
+# Testbench periferal timer (cycle_timer): make simtimer
+.PHONY: simtimer
+simtimer: | $(BUILD)
+	cd $(BUILD) && $(GHDL) -a --std=93c ../hw/periph/cycle_timer.vhd ../hw/sim/tb_timer.vhd
+	cd $(BUILD) && $(GHDL) -e --std=93c tb_timer
+	cd $(BUILD) && $(GHDL) -r --std=93c tb_timer
 
 # ---------------------------------------------------------------------------
 $(BUILD):
