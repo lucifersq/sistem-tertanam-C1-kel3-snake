@@ -367,7 +367,12 @@ static void scene_screen_draw(const game_t *g) {
     hud_draw(g);
     for (i = 0; i < 8; i++)                     /* dekorasi tema (sekali) */
         fb_pixel((DECO_PTS[i].x << 2) + 1, AY0 + (DECO_PTS[i].y << 2) + 1, t->deco);
-    if (!g->wrap) fb_frame(0, AY0, 160, GH * CELL, t->wall);
+    if (!g->wrap) {                             /* tembok = sel pinggir penuh (tabrakan pas) */
+        fb_rect(0, AY0, 160, CELL, t->wall);
+        fb_rect(0, AY0 + (GH - 1) * CELL, 160, CELL, t->wall);
+        fb_rect(0, AY0, CELL, GH * CELL, t->wall);
+        fb_rect((GW - 1) * CELL, AY0, CELL, GH * CELL, t->wall);
+    }
     for (i = 0; i < MAP_N[g->map]; i++) {
         int r, c;
         const unsigned char *rc = MAP_RECTS[g->map][i];
