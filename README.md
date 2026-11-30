@@ -32,11 +32,11 @@ Semester Gasal 2026/2027
 
 | No | Nama | NIM | Peran |
 |:--:|---|:--:|---|
-| 1 | Restu Aji Dwi Nurcahya | 25090620011 | [peran] |
-| 2 | Fatih Paruda Pradayan | 25090620010 | [peran] |
-| 3 | Widya Kaila Putri | 25090620004 | [peran] |
-| 4 | Ahmad Zaki Mu'alim | 25090620003 | [peran] |
-| 5 | Anggit Vino Alfathir | 25090620015 | [peran] |
+| 1 | Restu Aji Dwi Nurcahya | 25090620011 | Integrasi game, build di Vivado dan pembuatan bitstream, pengelolaan repositori GitHub |
+| 2 | Fatih Paruda Pradayan | 25090620010 | Pengujian di board Basys 3 (VGA, keyboard, 7-segment) dan perekaman video demo |
+| 3 | Widya Kaila Putri | 25090620004 | Dokumentasi: screenshot, foto kegiatan, dan pengisian tabel hasil pengamatan |
+| 4 | Ahmad Zaki Mu'alim | 25090620003 | Penyusunan laporan |
+| 5 | Anggit Vino Alfathir | 25090620015 | Pengujian fitur game (mode, peta, tema, 2 pemain) dan persiapan presentasi |
 
 ## 📸 Tampilan
 
