@@ -52,7 +52,7 @@ RV_CC      := $(CROSS)gcc
 RV_OBJCOPY := $(CROSS)objcopy
 RV_OBJDUMP := $(CROSS)objdump
 RV_SIZE    := $(CROSS)size
-RV_CFLAGS  := -march=$(MARCH) -mabi=ilp32 -O2 -Wall -Wextra \
+RV_CFLAGS  := -march=$(MARCH) -mabi=ilp32 -Os -Wall -Wextra \
               -ffreestanding -fno-builtin -fno-tree-loop-distribute-patterns \
               -ffunction-sections -fdata-sections -msmall-data-limit=8 -I$(COMMON)
 RV_LDFLAGS := -nostdlib -nostartfiles -T $(COMMON)/link.ld -Wl,--gc-sections \
