@@ -50,13 +50,17 @@ Semester Gasal 2026/2027
 |:--:|:--:|
 | <img src="docs/snake_play.png" width="360" alt="Bermain"> | <img src="docs/snake_gameover.png" width="360" alt="Game over"> |
 
-| Power-up (G / H / L) | Mode 2 pemain |
+| Power-up (2X / GHOST / SLOW) | Mode 2 pemain |
 |:--:|:--:|
 | <img src="docs/snake_powerup.png" width="360" alt="Power-up"> | <img src="docs/snake_2p.png" width="360" alt="2 pemain"> |
 
 | Tema dan peta lain | Jeda |
 |:--:|:--:|
 | <img src="docs/snake_theme.png" width="360" alt="Tema"> | <img src="docs/snake_pause.png" width="360" alt="Jeda"> |
+
+| Panduan (GUIDE) | Final boss (stage 5) |
+|:--:|:--:|
+| <img src="docs/snake_guide.png" width="360" alt="Panduan"> | <img src="docs/snake_boss.png" width="360" alt="Final boss"> |
 
 </div>
 
