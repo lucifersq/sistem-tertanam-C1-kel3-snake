@@ -8,9 +8,8 @@
     .globl _start
 _start:
     .option push
-    .option norelax
+    .option norelax          /* jangan relaksasi gp-relatif: stack_top jauh dari gp */
     la   gp, __global_pointer$
-    .option pop
     la   sp, __stack_top
 
     la   t0, __bss_start
@@ -19,6 +18,7 @@ _start:
     sw   zero, 0(t0)
     addi t0, t0, 4
     j    1b
+    .option pop
 
 2:  call main
 3:  j    3b              /* main() tidak seharusnya kembali */

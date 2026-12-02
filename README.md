@@ -78,14 +78,16 @@ Semester Gasal 2026/2027
 <td width="50%" valign="top">
 
 ### Pengembangan dan bonus
-- 🧭 Menu utama **PLAY / SETTINGS / EXIT**, layar pengaturan, layar perpisahan
-- 🏁 Mode **STAGE** (5 tahap, peta berganti) dan **ENDLESS** (selesai di skor 99)
-- 👥 **1 atau 2 pemain** (P1 = WASD, P2 = panah)
-- 🗺️ 4 peta · 🎨 4 tema · 🧱 dinding solid atau tembus
-- 🌈 6 skin ular (termasuk AUTO yang ikut level)
-- 🍇 4 jenis buah (10 / 15 / 20 / 25 poin)
-- ⚡ Power-up **G** skor ganda · **H** hantu · **L** lambat
-- ⏸️ Pause/resume, skor tertinggi (BEST), LED = level
+- 🧭 Menu utama **PLAY / SETTINGS / GUIDE**, layar pengaturan, layar panduan
+- 🏁 Mode **STAGE** (stage 1–4, lalu **stage 5 = FINAL BOSS** Mega Pac-Man 3 fase, 3 nyawa) dan **ENDLESS** (selesai di skor 99)
+- 👥 **1 atau 2 pemain** di satu keyboard (P1 = `WASD`, P2 = panah / tombol board)
+- ⚡ **Overdrive**: makan 3 buah, tekan `Spasi` (efek neon, tembakan ke boss)
+- 🎚️ Kecepatan: **AUTO** (naik per level) atau SLOW / NORMAL / FAST / TURBO
+- 🗺️ 4 peta · 🎨 4 tema (CYBER, CLASSIC, SAKURA, SOLAR) · 🧱 dinding solid atau tembus
+- 🌈 6 skin ular, kepala dan ekor bergaya pixel-art
+- 🍇 4 jenis buah (1 / 2 / 3 / 4 poin, dua kali lipat saat GANDA; skor tampil apa adanya di 7-segment)
+- 💎 Power-up **2X** skor ganda · **GHOST** hantu · **SLOW** lambat
+- ⏸️ Pause/resume, skor tertinggi (BEST), LED = level, nyawa, dan HP boss
 
 </td>
 </tr>
@@ -95,10 +97,11 @@ Semester Gasal 2026/2027
 
 | Layar | Tombol |
 |---|---|
-| **Menu** | `W/S` atau `↑/↓` pilih · `Enter`/`Spasi` konfirmasi |
-| **Settings** | `↑/↓` pilih baris · `←/→`/`Spasi` ubah nilai · `Enter` mulai · `Esc`/`P` kembali |
-| **Bermain (1P)** | `↑↓←→` atau `WASD` arah · `P` jeda · `Esc` menu |
-| **Bermain (2P)** | P1 = `W A S D` · P2 = `↑ ↓ ← →` · `P` jeda |
+| **Menu** | `W/S` atau `↑/↓` pilih (PLAY / SETTINGS / GUIDE) · `Enter`/`Spasi` konfirmasi |
+| **Settings** | `W/S` atau `↑/↓` pilih baris · `A/D`, `←/→` atau `Spasi` ubah nilai · `Enter` mulai · `Esc`/`P` kembali |
+| **Bermain (1P)** | `↑↓←→` atau `WASD` arah · `Spasi` Overdrive (bila 3 energi penuh) · `P` jeda · `Esc` menu |
+| **Bermain (2P)** | P1 = `W A S D` · P2 = `I J K L` (atau `↑ ↓ ← →`, atau tombol board) · `P` jeda |
+| **GUIDE** | `Enter`/`Esc` kembali |
 | **Jeda** | `P`/`Enter`/`Spasi` lanjut · `Esc` menu |
 | **Game over / menang** | `↑/↓` pilih PLAY AGAIN atau MAIN MENU · `Enter` konfirmasi |
 | **Board Basys 3** | `btnU/D/L/R` = panah · `btnC` = Enter/Spasi · **`SW15` atas = reset, bawah = jalan** |
@@ -113,13 +116,13 @@ stateDiagram-v2
     SETUP --> MENU: Esc / P
     SETUP --> PLAY: Enter
     MENU --> PLAY: PLAY
-    MENU --> EXIT: EXIT
-    EXIT --> MENU: tombol apa saja
+    MENU --> GUIDE: GUIDE
+    GUIDE --> MENU: Enter / Esc
     PLAY --> PAUSE: P
     PAUSE --> PLAY: P / Enter
     PAUSE --> MENU: Esc
     PLAY --> GAMEOVER: tabrakan
-    PLAY --> WIN: tahap 5 selesai / skor 99
+    PLAY --> WIN: boss kalah / skor 99 (ENDLESS)
     GAMEOVER --> PLAY: PLAY AGAIN
     GAMEOVER --> MENU: MAIN MENU
     WIN --> PLAY: PLAY AGAIN
@@ -151,6 +154,8 @@ source hw/vivado/build_bitstream.tcl
 
 **4. Program board:** Hardware Manager → Auto Connect → Program Device → `release/rv32_game.bit`, lalu turunkan **SW15**.
 
+> Makefile memakai `-Os` (optimasi ukuran) supaya program muat dalam batas **28 KB** (program + data; 4 KB sisanya untuk stack, dijaga oleh `link.ld`).
+>
 > Simulasi SoC dengan GHDL (opsional): `make sim APP=game FRAMES=3`
 
 ## 🧠 Arsitektur SoC
@@ -182,19 +187,20 @@ Penghitung siklus clock **32 bit** yang dapat dibaca CPU, dipakai mengukur waktu
 
 ### Hasil pengukuran
 
-| Pengukuran | Harapan | Simulasi (GHDL) | Board |
+Tiga baris pertama diukur lewat simulasi GHDL pada inti RISC-V. Baris profil game adalah **estimasi** dari emulator RV32I dengan model siklus yang sama seperti inti kit (ALU/branch/store 2 siklus, load 3 siklus) pada skenario terberat; kolom Board diisi dari `game_profile.bit` di Basys 3.
+
+| Pengukuran | Harapan | Simulasi / emulator | Board |
 |---|--:|--:|--:|
 | Loop ALU, 200 iterasi | 800 | **800** ✅ | [isi] |
 | Loop load, 200 iterasi | 1.400 | **1.400** ✅ | [isi] |
 | Satu frame VGA | 420.000 | **419.998** ✅ | [isi] |
-| `game_input` (maks) | | 413 | [isi] |
-| `game_update`, ular diam (maks) | | 86 | [isi] |
-| `game_update`, ular melangkah (maks / rata-rata) | | 8.259 / 3.048 | [isi] |
-| `game_draw` (maks) | | 27.267 | [isi] |
-| **Satu frame total (maks)** | ≤ 420.000 | **35.939 (±8%)** | [isi] |
-| Gambar ulang arena (sekali) | | 53.641 | [isi] |
+| `game_input` (maks) | | 593 | [isi] |
+| `game_update` (maks, saat FINAL BOSS) | | 25.401 | [isi] |
+| `game_draw` (maks, 1P Overdrive) | | 165.351 | [isi] |
+| **Satu frame total (maks, bermain)** | ≤ 420.000 | **±180.000 (±43%)** | [isi] |
+| Frame pindah stage (gambar ulang arena) | | 436.293 (sekali, ±4% di atas anggaran) | [isi] |
 
-> Satu frame game memakai sekitar **8%** dari anggaran 420.000 siklus, sehingga ruang waktunya masih longgar.
+> Selama bermain satu frame memakai sekitar **43%** dari anggaran 420.000 siklus, jadi 60 FPS terjaga. Satu-satunya frame yang melampaui anggaran adalah saat pindah stage (menggambar ulang seluruh arena), yang bersamaan dengan munculnya banner.
 
 ## 📊 Sumber Daya FPGA
 
@@ -208,13 +214,13 @@ Dari `release/utilization.txt` dan `release/timing_summary.txt` (xc7a35tcpg236-1
 | DSP | 0 | 90 | 0% |
 | **WNS** | **+21,364 ns** | | timing terpenuhi di 25 MHz |
 
-Timer menambah hanya **+14 LUT dan +32 FF** (sebesar lebar penghitung). Block RAM: memori utama 8 RAMB36, framebuffer 8 RAMB36.
+Timer menambah hanya **+14 LUT dan +32 FF** (sebesar lebar penghitung). Block RAM: memori utama 8 RAMB36, framebuffer 8 RAMB36. Program game: ±27 KB dari batas 28 KB.
 
 ## 📁 Struktur Repositori
 
 ```
 hw/          VHDL: inti RV32I, memori, periferal, SoC, testbench, skrip Vivado
-sw/game/     game.c (Snake Deluxe)
+sw/game/     game.c (Snake Deluxe: Overdrive Edition)
 sw/common/   HAL, font, gfx, libmini
 sw/timer_test/   uji periferal timer
 sw/game_profile/ profil siklus game
@@ -225,12 +231,13 @@ docs/        screenshot game
 ## 🤖 Pengungkapan Penggunaan AI dan Sumber
 
 - Kode awal: **RV32 Game Kit** dari dosen pengampu (Faris Yusuf Baktiar, M.Cs.).
-- Kelompok memakai dua alat bantu AI:
+- Kelompok memakai tiga alat bantu AI:
 
 | Alat bantu AI | Dipakai untuk |
 |---|---|
 | **GLM (Z.ai, GLM 3.5 Flash Max)** | Membuat kerangka dan versi awal game Snake Deluxe (`sw/game/game.c`): menu, settings, peta, tema, skin, power-up, mode 1P/2P, mode STAGE |
-| **Claude Sonnet 5.5 (Anthropic), tingkat Medium** | Memandu langkah kerja proyek (instalasi tools, repositori, Vivado, bitstream); mereview dan menguji `game.c` dengan uji otomatis; memperbaiki bug (belok cepat dua kali yang menyebabkan mati, teks kedip yang tidak hilang, tata letak layar); menambah mode ENDLESS; merancang dan menguji periferal timer (`cycle_timer.vhd`, `tb_timer.vhd`, `timer_test`, `game_profile`); membantu menyusun README dan dokumentasi |
+| **Claude Sonnet 5.5 (Anthropic), tingkat Medium** | Memandu langkah kerja proyek (instalasi tools, repositori, Vivado, bitstream); mereview dan menguji `game.c` dengan uji otomatis; memperbaiki bug (belok cepat dua kali yang menyebabkan mati, teks kedip yang tidak hilang, tata letak layar, celah di tembok, ular tetap berjalan saat banner stage); menambah mode ENDLESS, pengaturan kecepatan, dan kontrol 2 pemain di satu keyboard; menyesuaikan versi Gemini ke batas memori 28 KB (menghapus mode VS CPU dan mode Boss Rush terpisah, memindahkan boss menjadi stage 5, memangkas animasi kosmetik, mengecilkan sprite dan kode gambar); merancang dan menguji periferal timer (`cycle_timer.vhd`, `tb_timer.vhd`, `timer_test`, `game_profile`); membuat emulator RV32I untuk mengestimasi beban frame; membantu menyusun README dan dokumentasi |
+| **Gemini (Google), mode *neon high*** | Mengembangkan `game.c` lebih lanjut: layar GUIDE, sprite buah dan power-up pixel-art, kepala dan ekor ular bergaya baru, Overdrive Booster, FINAL BOSS (Mega Pac-Man), mode lawan komputer (kemudian dihapus), dan pilihan kecepatan |
 
 - Seluruh keluaran AI dijalankan dan diuji oleh kelompok (di laptop dan di board) sebelum dipakai.
 - Tidak ada kode yang disalin dari kelompok lain.
