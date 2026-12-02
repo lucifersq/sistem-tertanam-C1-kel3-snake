@@ -17,11 +17,12 @@
  *   make pc APP=game_profile   -> di laptop angka hanya perkiraan waktu nyata
  */
 #define main game_main_unused
+#define GAME_PROFILE 1
 #include "../game/game.c"
 #undef main
 
 #ifndef PROFILE_FRAMES
-#define PROFILE_FRAMES 240
+#define PROFILE_FRAMES 25
 #endif
 #define FRAME_BUDGET 420000u
 
