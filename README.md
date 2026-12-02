@@ -20,9 +20,9 @@ Semester Gasal 2026/2027
 
 <br>
 
-<img src="docs/snake_menu1.png" width="30%" alt="Menu utama">&nbsp;
-<img src="docs/snake_play.png" width="30%" alt="Bermain">&nbsp;
-<img src="docs/snake_gameover.png" width="30%" alt="Game over">
+<img src="docs/snake_menu1.png?v=2" width="30%" alt="Menu utama">&nbsp;
+<img src="docs/snake_play.png?v=2" width="30%" alt="Bermain">&nbsp;
+<img src="docs/snake_gameover.png?v=2" width="30%" alt="Game over">
 
 </div>
 
@@ -44,23 +44,23 @@ Semester Gasal 2026/2027
 
 | Menu utama | Pengaturan |
 |:--:|:--:|
-| <img src="docs/snake_menu1.png" width="360" alt="Menu utama"> | <img src="docs/snake_settings.png" width="360" alt="Settings"> |
+| <img src="docs/snake_menu1.png?v=2" width="360" alt="Menu utama"> | <img src="docs/snake_settings.png?v=2" width="360" alt="Settings"> |
 
 | Bermain | Game over |
 |:--:|:--:|
-| <img src="docs/snake_play.png" width="360" alt="Bermain"> | <img src="docs/snake_gameover.png" width="360" alt="Game over"> |
+| <img src="docs/snake_play.png?v=2" width="360" alt="Bermain"> | <img src="docs/snake_gameover.png?v=2" width="360" alt="Game over"> |
 
 | Power-up (2X / GHOST / SLOW) | Mode 2 pemain |
 |:--:|:--:|
-| <img src="docs/snake_powerup.png" width="360" alt="Power-up"> | <img src="docs/snake_2p.png" width="360" alt="2 pemain"> |
+| <img src="docs/snake_powerup.png?v=2" width="360" alt="Power-up"> | <img src="docs/snake_2p.png?v=2" width="360" alt="2 pemain"> |
 
 | Tema dan peta lain | Jeda |
 |:--:|:--:|
-| <img src="docs/snake_theme.png" width="360" alt="Tema"> | <img src="docs/snake_pause.png" width="360" alt="Jeda"> |
+| <img src="docs/snake_theme.png?v=2" width="360" alt="Tema"> | <img src="docs/snake_pause.png?v=2" width="360" alt="Jeda"> |
 
 | Panduan (GUIDE) | Final boss (stage 5) |
 |:--:|:--:|
-| <img src="docs/snake_guide.png" width="360" alt="Panduan"> | <img src="docs/snake_boss.png" width="360" alt="Final boss"> |
+| <img src="docs/snake_guide.png?v=2" width="360" alt="Panduan"> | <img src="docs/snake_boss.png?v=2" width="360" alt="Final boss"> |
 
 </div>
 
