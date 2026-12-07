@@ -16,7 +16,7 @@ Semester Gasal 2026/2027
 
 **Kelas C1 · Kelompok 03**
 
-[🎬 Video Demo](LINK_YOUTUBE_DI_SINI) · [📊 Laporan Timing](release/timing_summary.txt) · [📈 Utilisasi FPGA](release/utilization.txt)
+[🎬 Video Demo](https://youtu.be/uNvQxQtfWm0) · [📊 Laporan Timing](release/timing_summary.txt) · [📈 Utilisasi FPGA](release/utilization.txt)
 
 <br>
 
@@ -104,7 +104,7 @@ Semester Gasal 2026/2027
 | **Menu** | `W/S` atau `↑/↓` pilih (PLAY / SETTINGS / GUIDE) · `Enter`/`Spasi` konfirmasi |
 | **Settings** | `W/S` atau `↑/↓` pilih baris · `A/D`, `←/→` atau `Spasi` ubah nilai · `Enter` mulai · `Esc`/`P` kembali |
 | **Bermain (1P)** | `↑↓←→` atau `WASD` arah · `Spasi` Overdrive (bila 3 energi penuh) · `P` jeda · `Esc` menu |
-| **Bermain (2P)** | P1 = `W A S D` · P2 = `I J K L` (atau `↑ ↓ ← →`, atau tombol board) · `P` jeda |
+| **Bermain (2P)** | P1 = `W A S D` · P2 = `↑ ↓ ← →` atau tombol board btnU/D/L/R · `P` jeda |
 | **GUIDE** | `Enter`/`Esc` kembali |
 | **Jeda** | `P`/`Enter`/`Spasi` lanjut · `Esc` menu |
 | **Game over / menang** | `↑/↓` pilih PLAY AGAIN atau MAIN MENU · `Enter` konfirmasi |
@@ -191,20 +191,20 @@ Penghitung siklus clock **32 bit** yang dapat dibaca CPU, dipakai mengukur waktu
 
 ### Hasil pengukuran
 
-Tiga baris pertama diukur lewat simulasi GHDL pada inti RISC-V. Baris profil game adalah **estimasi** dari emulator RV32I dengan model siklus yang sama seperti inti kit (ALU/branch/store 2 siklus, load 3 siklus) pada skenario terberat; kolom Board diisi dari `game_profile.bit` di Basys 3.
+Kolom Board diukur langsung di Basys 3: `timer_test.bit` untuk tiga baris pertama dan `game_profile.bit` untuk baris profil game (skenario otomatis: mode ENDLESS, tembus dinding, peta kosong). Kolom simulasi/emulator berasal dari GHDL dan dari emulator RV32I dengan model siklus yang sama seperti inti kit (ALU/branch/store 2 siklus, load 3 siklus).
 
 | Pengukuran | Harapan | Simulasi / emulator | Board |
 |---|--:|--:|--:|
-| Loop ALU, 200 iterasi | 800 | **800** ✅ | [isi] |
-| Loop load, 200 iterasi | 1.400 | **1.400** ✅ | [isi] |
-| Satu frame VGA | 420.000 | **419.998** ✅ | [isi] |
-| `game_input` (maks) | | 593 | [isi] |
-| `game_update` (maks, saat FINAL BOSS) | | 25.401 | [isi] |
-| `game_draw` (maks, 1P Overdrive) | | 165.351 | [isi] |
-| **Satu frame total (maks, bermain)** | ≤ 420.000 | **±180.000 (±43%)** | [isi] |
-| Frame pindah stage (gambar ulang arena) | | 436.293 (sekali, ±4% di atas anggaran) | [isi] |
+| Loop ALU, 200 iterasi | 800 | **800** ✅ | **800** ✅ |
+| Loop load, 200 iterasi | 1.400 | **1.400** ✅ | **1.400** ✅ |
+| Satu frame VGA | 420.000 | **419.998** ✅ | **420.003** ✅ |
+| `game_input` (maks) | | ±460 | 408 |
+| `game_update` (maks, frame ular melangkah) | | ±10.300 | 8.463 (rata-rata 3.276) |
+| `game_draw` (maks) | | ±165.000 | 143.284 |
+| **Satu frame total (maks)** | ≤ 420.000 | ±171.000 | **147.585 (35%)** |
+| Gambar arena (sekali, saat mulai) | | | 55.695 |
 
-> Selama bermain satu frame memakai sekitar **43%** dari anggaran 420.000 siklus, jadi 60 FPS terjaga. Satu-satunya frame yang melampaui anggaran adalah saat pindah stage (menggambar ulang seluruh arena), yang bersamaan dengan munculnya banner.
+> Selama bermain satu frame maksimum memakai **147.585 siklus (35%)** dari anggaran 420.000, jadi 60 FPS terjaga. Skenario `game_profile` tidak memuat boss dan Overdrive; emulator memperkirakan frame terberat pada skenario itu sekitar 180.000 siklus (±43%), masih di bawah anggaran.
 
 ## 📊 Sumber Daya FPGA
 
@@ -218,7 +218,7 @@ Dari `release/utilization.txt` dan `release/timing_summary.txt` (xc7a35tcpg236-1
 | DSP | 0 | 90 | 0% |
 | **WNS** | **+21,364 ns** | | timing terpenuhi di 25 MHz |
 
-Timer menambah hanya **+14 LUT dan +32 FF** (sebesar lebar penghitung). Block RAM: memori utama 8 RAMB36, framebuffer 8 RAMB36. Program game: ±27 KB dari batas 28 KB.
+Timer menambah hanya **+14 LUT dan +32 FF** (sebesar lebar penghitung). Block RAM: memori utama 8 RAMB36, framebuffer 8 RAMB36. Program game: 26.020 byte dari batas 28 KB.
 
 ## 📁 Struktur Repositori
 
