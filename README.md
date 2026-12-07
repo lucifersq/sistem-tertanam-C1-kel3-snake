@@ -34,7 +34,7 @@ Semester Gasal 2026/2027
 |:--:|---|:--:|---|
 | 1 | Restu Aji Dwi Nurcahya | 25090620011 | Integrasi game, build di Vivado dan pembuatan bitstream, pengelolaan repositori GitHub |
 | 2 | Fatih Paruda Pradayan | 25090620010 | Pengujian di board Basys 3 (VGA, keyboard, 7-segment) dan perekaman video demo |
-| 3 | Widya Kaila Putri | 25090620004 | Dokumentasi: screenshot, foto kegiatan, pengisian tabel hasil pengamatan dan Penyusunan laporan dan penyusunan laporan  |
+| 3 | Widya Kaila Putri | 25090620004 | Dokumentasi: screenshot, foto kegiatan, pengisian tabel hasil pengamatan, dan penyusunan laporan |
 | 4 | Ahmad Zaki Mu'alim | 25090620003 | Pembuatan video |
 | 5 | Anggit Vino Alfathir | 25090620015 | Pengujian fitur game (mode, peta, tema, 2 pemain) |
 
@@ -245,6 +245,18 @@ docs/        screenshot game
 
 - Seluruh keluaran AI dijalankan dan diuji oleh kelompok (di laptop dan di board) sebelum dipakai.
 - Tidak ada kode yang disalin dari kelompok lain.
+
+## 🤝 Kontributor
+
+<div align="center">
+
+<a href="https://github.com/lucifersq/sistem-tertanam-C1-kel3-snake/graphs/contributors">
+  <img src="https://contrib.rocks/image?repo=lucifersq/sistem-tertanam-C1-kel3-snake" alt="Kontributor repositori" />
+</a>
+
+Daftar di atas diambil otomatis dari riwayat commit di branch `main`. Rincian per anggota ada di [grafik kontributor](https://github.com/lucifersq/sistem-tertanam-C1-kel3-snake/graphs/contributors).
+
+</div>
 
 ---
 
